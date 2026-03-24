@@ -1,0 +1,158 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero {
+  text-align: center;
+  max-width: 800px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: var(--glass-bg);
+  border: 1px solid var(--accent-primary-glow);
+  color: var(--accent-primary-hover);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.title {
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  color: #a1a1aa;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.cta {
+  font-weight: 600;
+  padding: 0 32px;
+  height: 56px;
+  border-radius: 28px;
+}
+
+/* Decorative abstract cards */
+.floatingCards {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.decoCard {
+  position: absolute;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+.card1 {
+  top: 20%;
+  left: 10%;
+  width: 240px;
+  transform: rotate(-10deg);
+  animation: floatSlow 8s infinite alternate ease-in-out;
+}
+
+.card2 {
+  bottom: 20%;
+  right: 15%;
+  width: 200px;
+  transform: rotate(5deg);
+  animation: floatSlow 12s infinite alternate-reverse ease-in-out;
+}
+
+.mockHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mockAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-primary-glow);
+}
+
+.mockText {
+  width: 60%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--glass-border);
+}
+
+.mockBar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--accent-secondary);
+  margin-bottom: 8px;
+}
+
+.mockTimer {
+  font-size: 14px;
+  color: var(--warning);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.mockProgress {
+  height: 4px;
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mockProgress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 30%;
+  background: var(--warning);
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-20px) rotate(0deg); }
+}

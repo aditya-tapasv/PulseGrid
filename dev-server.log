@@ -1,0 +1,23 @@
+
+> temp-app@0.1.0 dev
+> next dev --webpack
+
+▲ Next.js 16.2.1 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.100:3000
+- Environments: .env.local
+✓ Ready in 1006ms
+
+○ Compiling /polls/create ...
+ GET /polls/create 200 in 9.7s (next.js: 5.1s, proxy.ts: 2.3s, application-code: 2.2s)
+ GET / 200 in 2.2s (next.js: 1800ms, proxy.ts: 159ms, application-code: 202ms)
+ GET /login 200 in 2.5s (next.js: 2.2s, proxy.ts: 117ms, application-code: 176ms)
+ GET /login 200 in 50ms (next.js: 4ms, proxy.ts: 7ms, application-code: 39ms)
+ GET /login 200 in 60ms (next.js: 5ms, proxy.ts: 7ms, application-code: 47ms)
+ GET /login 200 in 65ms (next.js: 4ms, proxy.ts: 7ms, application-code: 53ms)
+ GET /login 200 in 58ms (next.js: 4ms, proxy.ts: 8ms, application-code: 46ms)
+ GET /login 200 in 48ms (next.js: 4ms, proxy.ts: 6ms, application-code: 38ms)
+ GET /login 200 in 84ms (next.js: 7ms, proxy.ts: 10ms, application-code: 68ms)
+ GET /login 200 in 57ms (next.js: 3ms, proxy.ts: 5ms, application-code: 48ms)
+ GET /login 200 in 110ms (next.js: 9ms, proxy.ts: 8ms, application-code: 93ms)
+[?25h
