@@ -112,6 +112,27 @@ CREATE POLICY workspace_members_update_self ON public.workspace_members
   USING (user_id = auth.uid())
   WITH CHECK (user_id = auth.uid());
 
+-- ==================== WEIGHTING MODELS ====================
+CREATE TABLE IF NOT EXISTS public.weighting_models (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  config JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.weighting_models ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS weighting_models_select_authenticated ON public.weighting_models;
+CREATE POLICY weighting_models_select_authenticated ON public.weighting_models
+  FOR SELECT
+  USING (auth.uid() IS NOT NULL);
+
+DROP POLICY IF EXISTS weighting_models_insert_authenticated ON public.weighting_models;
+CREATE POLICY weighting_models_insert_authenticated ON public.weighting_models
+  FOR INSERT
+  WITH CHECK (auth.uid() IS NOT NULL);
+
 -- ==================== POLLS ====================
 CREATE TABLE IF NOT EXISTS public.polls (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -129,6 +150,49 @@ CREATE TABLE IF NOT EXISTS public.polls (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ==================== DATABASE HELPERS ====================
+CREATE OR REPLACE FUNCTION public.is_workspace_member(workspace_id UUID)
+RETURNS BOOLEAN
+LANGUAGE SQL STABLE AS $$
+  SELECT EXISTS(
+    SELECT 1 FROM public.workspace_members
+    WHERE workspace_id = $1 AND user_id = auth.uid()
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION public.is_workspace_admin(workspace_id UUID)
+RETURNS BOOLEAN
+LANGUAGE SQL STABLE AS $$
+  SELECT EXISTS(
+    SELECT 1 FROM public.workspace_members
+    WHERE workspace_id = $1 AND user_id = auth.uid() AND role = 'admin'
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION public.is_poll_creator_or_workspace_admin(poll_id UUID)
+RETURNS BOOLEAN
+LANGUAGE SQL STABLE AS $$
+  SELECT EXISTS(
+    SELECT 1
+    FROM public.polls p
+    JOIN public.workspace_members m ON m.workspace_id = p.workspace_id
+    WHERE p.id = $1
+      AND (p.created_by = auth.uid() OR (m.user_id = auth.uid() AND m.role = 'admin'))
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION public.user_team_in_poll(poll_id UUID)
+RETURNS BOOLEAN
+LANGUAGE SQL STABLE AS $$
+  SELECT EXISTS(
+    SELECT 1
+    FROM public.polls p
+    JOIN public.workspace_members m ON m.workspace_id = p.workspace_id
+    WHERE p.id = $1
+      AND m.user_id = auth.uid()
+  );
+$$;
 
 ALTER TABLE public.polls ENABLE ROW LEVEL SECURITY;
 
