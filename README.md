@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PulseGrid
 
-## Getting Started
+**Decision intelligence for product teams.** PulseGrid helps product managers, designers, developers, and other workspace members compare options, run structured polls, capture confidence and reasoning, and reach decisions with role-aware weighting.
 
-First, run the development server:
+> **Live demo:** https://pulse-grid-iota.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Why it exists
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Teams often make product choices across fragmented conversations and unstructured votes. PulseGrid provides a shared workspace for creating polls, collecting inputs from different roles, and reviewing results and analytics in one place.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Core capabilities
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Email/password authentication and onboarding with Supabase
+- Workspace, team, and member structure
+- Poll creation, options, voting, results, and analytics views
+- Role-aware weighting models for decision-making
+- Optional anonymous voting, confidence scores, reasoning prompts, and deadlines
+- Protected dashboard, poll, results, settings, and analytics routes
+- Android wrapper via Capacitor
 
-## Learn More
+## Technical architecture
 
-To learn more about Next.js, take a look at the following resources:
+```text
+Next.js App Router + React client UI
+        ↓
+        Server actions / authenticated application routes
+                ↓
+                Supabase Auth + PostgreSQL
+                        ↓
+                        Row Level Security policies and SQL helper functions
+                        ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+                        ### Authorization and data design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+                        The Supabase schema models profiles, workspaces, teams, workspace membership, weighting models, polls, options, and votes. It enables Row Level Security and defines policies/helper functions so workspace membership and roles control access to polls and voting actions.
 
-## Deploy on Vercel
+                        ## Tech stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+                        - **Frontend:** Next.js 16, React 19, TypeScript, CSS Modules
+                        - **UI and state:** Framer Motion, Lucide React, Zustand, Recharts
+                        - **Backend/data:** Supabase Auth, PostgreSQL, Row Level Security, PL/pgSQL
+                        - **Mobile:** Capacitor / Android
+                        - **Deployment:** Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+                        ## Key engineering areas to discuss
+
+                        - Designing a multi-workspace data model with memberships and team roles
+                        - Applying Row Level Security around workspaces, polls, poll options, and votes
+                        - Implementing server-side actions for authentication, onboarding, and polling workflows
+                        - Separating authenticated dashboard routes from login/onboarding flows
+                        - Building interactive voting and results interfaces in TypeScript
+
+                        ## Run locally
+
+                        ### Prerequisites
+
+                        - Node.js 20+
+                        - A Supabase project
+
+                        ### Setup
+
+                        1. Clone the repository.
+                        2. Install dependencies:
+
+                           ```bash
+                              npm install
+                                 ```
+
+                                 3. Create a local `.env.local` file. Do not commit it. Add only the environment variables required by the Supabase client configuration.
+                                 4. In a development Supabase project, review and apply `supabase/schema.sql`.
+                                 5. Start the app:
+
+                                    ```bash
+                                       npm run dev
+                                          ```
+
+                                          6. Open `http://localhost:3000`.
+
+                                          ### Optional Android wrapper
+
+                                          ```bash
+                                          npm run cap:sync:android
+                                          npm run cap:open:android
+                                          ```
+
+                                          ## Screenshots
+
+                                          Add 3–4 screenshots here before publishing this README broadly:
+
+                                          1. Landing page
+                                          2. Poll-creation flow
+                                          3. Voting/results view
+                                          4. Analytics or workspace view
+
+                                          ## Project status
+
+                                          Active prototype / portfolio project. The live demo is intended for evaluation; use a development Supabase project and test data only.
+
+                                          ## Future improvements
+
+                                          - Add automated tests for authorization boundaries and voting workflows
+                                          - Add an `.env.example` documenting non-sensitive configuration keys
+                                          - Add a clear product walkthrough and screenshots/GIFs
+                                          - Add input validation, error-state coverage, and accessibility checks
+
+                                          ## Authorship note
+
+                                          Before publishing, replace or expand this section with a truthful description of your own contribution, collaborators, and any scaffolding, tutorials, AI assistance, or starter code used. Only claim work you can explain and defend in an interview.
+                                          
